@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret project</title>
+    <link rel="stylesheet" href="Diseño.css">
+</head>
+<body>
+
+    <section id="fase1" class="pantalla activa">
+        <div class="circulo-izq"></div>
+        <div class="circulo-der"></div>
+        <div class="circulo-centro">
+            <div class="contenedor-codigo">
+                <input type="text" id="codigo-inicial" placeholder="CÓDIGO" maxlength="6">
+                <button onclick="verificarFase1()">Ingresar</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="escenario-principal" class="pantalla oculta">
+        <canvas id="espacioCanvas"></canvas>
+        
+        <div id="capa-explosion"></div>
+
+        <div class="contenedor-columnas">
+            <div class="columna" id="col1">
+                <div class="bloqueo-capa">
+                    <input type="text" class="codigo-col" placeholder="CÓDIGO 1" maxlength="6" oninput="verificarColumna(1, this)">
+                </div>
+            </div>
+            <div class="columna" id="col2">
+                <div class="bloqueo-capa">
+                    <input type="text" class="codigo-col" placeholder="CÓDIGO 2" maxlength="6" oninput="verificarColumna(2, this)">
+                </div>
+            </div>
+            <div class="columna" id="col3">
+                <div class="bloqueo-capa">
+                    <input type="text" class="codigo-col" placeholder="CÓDIGO 3" maxlength="6" oninput="verificarColumna(3, this)">
+                </div>
+            </div>
+            <div class="columna" id="col4">
+                <div class="bloqueo-capa">
+                    <input type="text" class="codigo-col" placeholder="CÓDIGO 4" maxlength="6" oninput="verificarColumna(4, this)">
+                </div>
+            </div>
+            <div class="columna" id="col5">
+                <div class="bloqueo-capa">
+                    <input type="text" class="codigo-col" placeholder="CÓDIGO 5" maxlength="6" oninput="verificarColumna(5, this)">
+                </div>
+            </div>
+        </div>
+
+        <!-- CAPA DE BOTONES DE INTERROGACIÓN (CENTRADOS EN LA PARTE BAJA DE CADA APARTADO) -->
+        <div id="contenedor-interrogaciones">
+            <div class="circulo-duda" id="duda-1" onclick="abrirMensaje(1)">?</div>
+            <div class="circulo-duda" id="duda-2" onclick="abrirMensaje(2)">?</div>
+            <div class="circulo-duda" id="duda-3" onclick="abrirMensaje(3)">?</div>
+            <div class="circulo-duda" id="duda-4" onclick="abrirMensaje(4)">?</div>
+            <div class="circulo-duda" id="duda-5" onclick="abrirMensaje(5)">?</div>
+        </div>
+
+        <!-- BOTÓN FLOTANTE DEL TROFEO DE LOGROS (APARECE EN LA PARTE SUPERIOR IZQUIERDA) -->
+        <div id="boton-logros-flotante" class="oculto-total" onclick="abrirLogros()">
+            <img src="TROFEO.png" alt="Trofeo Logros">
+        </div>
+    </section>
+
+    <!-- RECTÁNGULO DE MENSAJES CON LOGO DE BTS DE FONDO -->
+    <div id="overlay-mensaje" class="overlay-oculto" style="display: none;">
+        <div id="modal-rectangulo">
+            <div id="cerrar-modal" onclick="cerrarMensaje()">X</div>
+            <div id="logo-bts-fondo"></div>
+            <p id="texto-mensaje"></p>
+            <div id="contenedor-imagenes-trofeo"></div>
+        </div>
+    </div>
+
+    <!-- CINEMÁTICA ESTILO VIDEOJUEGO (TROFEO EN GRANDE CON DESTELLO AMARILLO ATRÁS) -->
+    <div id="efecto-trofeo-pantalla" class="overlay-oculto" style="display: none;">
+        <div class="destello-amarillo"></div>
+        <img id="imagen-trofeo-animada" src="" alt="Trofeo Obtenido">
+    </div>
+    <!-- MODAL DE LA VENTANA DE LOGROS RECOLECTADOS -->
+    <div id="overlay-logros" class="overlay-oculto" style="display: none;">
+        <div id="modal-logros">
+            <div id="cerrar-logros" onclick="cerrarLogros()">X</div>
+            <h2 id="titulo-logros">LOGROS</h2>
+            <div class="grid-logros">
+                <div class="espacio-logro" id="logro-slot-1"></div>
+                <div class="espacio-logro" id="logro-slot-2"></div>
+                <div class="espacio-logro" id="logro-slot-3"></div>
+                <div class="espacio-logro" id="logro-slot-4"></div>
+                <div class="espacio-logro" id="logro-slot-5"></div>
+                <div class="espacio-logro" id="logro-slot-6"></div>
+                <div class="espacio-logro" id="logro-slot-7"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio1" src="cancion1.mp3" preload="auto" crossorigin="anonymous"></audio>
+    <audio id="audio2" src="cancion2.mp3" preload="auto" crossorigin="anonymous"></audio>
+    <audio id="audio3" src="cancion3.mp3" preload="auto" crossorigin="anonymous"></audio>
+    <audio id="audio4" src="cancion4.mp3" preload="auto" crossorigin="anonymous"></audio>
+    <audio id="audio5" src="cancion5.mp3" preload="auto" crossorigin="anonymous"></audio>
+    <audio id="audio6" src="cancion6.mp3" preload="auto" crossorigin="anonymous"></audio>
+    <audio id="audio7" src="cancion7.mp3" preload="auto" crossorigin="anonymous"></audio>
+
+    <script src="scrip.js"></script>
+</body>
+</html>
